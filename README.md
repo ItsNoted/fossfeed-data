@@ -13,7 +13,7 @@ curl --fail --location https://raw.githubusercontent.com/ItsNoted/fossfeed-data/
 
 ## Updates
 
-The [dataset sync workflow](.github/workflows/sync-dataset.yml) runs every six hours, at minute 17 (UTC), and can also be run manually from the Actions tab. GitHub may delay scheduled runs.
+The [dataset sync workflow](.github/workflows/sync-dataset.yml) runs every hour, at minute 17 (UTC), and can also be run manually from the Actions tab. GitHub may delay scheduled runs.
 
 The workflow downloads the existing public FossFeed export, validates it, and writes formatted JSON. It commits only when the formatted export differs. If downloading or validation fails, the previously published dataset remains intact.
 
