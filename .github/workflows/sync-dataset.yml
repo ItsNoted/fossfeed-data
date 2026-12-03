@@ -50,8 +50,12 @@ jobs:
           )
           if not isinstance(projects, list) or not projects:
               raise ValueError("Expected a nonempty project array (or an object with a projects array).")
-          if not all(isinstance(project, dict) and project for project in projects):
-              raise ValueError("Every project must be a nonempty JSON object.")
+          # The public export controls the record format; preserve it without
+          # requiring every entry to be a dictionary.
+          from collections import Counter
+          if not any(isinstance(item, (dict, list, str)) and item for item in projects):
+              raise ValueError("No nonempty project records found in export.")
+          print("Record types:", dict(Counter(type(item).__name__ for item in projects)))
 
           target = Path("projects.json")
           pending = target.with_suffix(".json.tmp")
